@@ -1,60 +1,52 @@
 # 🛡️ CRIMSON DEFENSE: SYNTHWAVE EDITION
 
-> **Status:** Gold Master (v1.0)
 > **Stack:** HTML5, CSS3, Vanilla JS (No Frameworks)
 
 **Crimson Defense** is a rhythmic, high-speed typing defense game inspired by 80s arcade aesthetics. It puts the player in the role of a system guardian protecting the mainframe against a viral intrusion.
 
-https://voyeger12.github.io/NeonDefense/
+[Play in the browser](https://voyeger12.github.io/NeonDefense/)
+
+Type the word above an approaching target and press Enter to fire. Consecutive hits build a score multiplier.
 ---
 
 ## ✨ Key Features
 
 ### 🕹️ The Experience
-* **Flow-State Gameplay:** Typing mechanics that reward rhythm and accuracy over pure speed.
-* **Procedural Audio Engine:** No MP3s. The soundtrack and SFX are generated in real-time using the **Web Audio API** for zero loading times and dynamic tempo.
+* **Typing and scoring:** Word matching, a hit combo and a countdown.
+* **Procedural audio:** The soundtrack and sound effects are generated in real time using the **Web Audio API**.
 * **Juicy Visuals:** CRT scanlines, chromatic aberration, screen shake, and neon particle explosions.
-* **Story Mode:** Immersive terminal-style intro sequence.
+* **Story intro:** A skippable terminal-style sequence.
 
 ### ⚙️ Under the Hood
-* **Modular Architecture:** Strict separation of concerns:
-    * `game.js`: Core loop and physics.
-    * `story.js`: Narrative sequencing.
-    * `settings.js`: LocalStorage persistence and UI state.
-* **Mobile Optimized:** Responsive layout that adapts to virtual keyboards and viewport changes using `dvh` units.
-* **Security First:** Implemented strict CSP headers and IIFE encapsulation to prevent global scope pollution.
+* [`game.js`](game.js) handles the game loop, keyboard input, scoring and audio.
+* [`story.js`](story.js) handles the intro sequence.
+* [`settings.js`](settings.js) manages audio and visual preferences and stores them in `localStorage`.
+* [`index.html`](index.html) declares a Content Security Policy in a meta tag. The page loads its typeface from Google Fonts.
 
 ---
 
 ## 🛠️ Installation & Setup
 
-Since this project relies on native browser APIs, it requires no build steps or heavy `node_modules`.
+Serve the static files locally with Python 3. No build step is required.
 
-1.  **Clone the repository**
-    ```bash
-    git clone [https://github.com/Voyeger12/NeonDefense.git](https://github.com/Voyeger12/NeonDefense.git)
-    ```
-2.  **Run the Game**
-    Simply open `index.html` in any modern browser (Chrome, Firefox, Edge, Safari).
+```bash
+git clone https://github.com/Voyeger12/NeonDefense.git
+cd NeonDefense
+python -m http.server 8000 --bind 127.0.0.1
+```
 
----
-
-## 🧠 The "AI-Assisted Engineering" Philosophy
-
-This project serves as a case study for a modern, hybrid development workflow. It was not merely "generated," but **architected**.
-
-* **My Role (Technical Product Owner):**
-    * Defined the vision and gameplay mechanics (Combo system, aesthetic direction).
-    * Designed the software architecture (Modularity, State Management).
-    * Conducted QA and UX refinement (Mobile responsiveness, visual polish).
-    * Enforced security best practices.
-
-* **AI Role (Co-Pilot):**
-    * Rapid prototyping of boilerplate code.
-    * Syntax generation based on architectural constraints.
-
-This approach demonstrates how deep technical understanding combined with AI efficiency can lead to high-quality, production-ready software in record time.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 ---
 
- (Voyeger12) | 2025*
+## Verification
+
+The repository has no automated test suite. For a manual smoke test, start a run, skip the intro, type a target word and press Enter. Pause and resume with Escape, then change a setting and reload to check that it persists.
+
+## Development
+
+Duncan Lohmann designed the game mechanics, visual direction and separation of the game, story and settings code. AI assisted with prototyping and code suggestions.
+
+---
+
+Voyeger12 · 2025
