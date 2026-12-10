@@ -1,4 +1,4 @@
-# 🛡️ CRIMSON DEFENSE: SYNTHWAVE EDITION
+# 🛡️ Crimson Defense (Repository: NeonDefense)
 
 > **Stack:** HTML5, CSS3, Vanilla JS (No Frameworks)
 
